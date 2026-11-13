@@ -398,6 +398,34 @@ Repos only get the work identity when cloned **under `~/dev/`**, and a client id
 git push --dry-run origin <branch>   # authenticates against the remote, updates nothing
 ```
 
+## Remote shell into this Mac
+
+To work on this Mac from another of your Macs on the same network, turn on Remote Login (macOS's built-in SSH server) here, and give the other Mac two host aliases. One opens a persistent tmux session, so a dropped connection never kills a long-running job. The other is a plain shell for one-off commands.
+
+On this Mac, open System Settings, then General, then Sharing, and turn on Remote Login. Under its info button, set "Allow access for" to your own account and leave "Allow full disk access for remote users" off. On a managed Mac where your account is not an admin, both Remote Login and Screen Sharing need temporary admin rights to change, and Screen Sharing's access list defaults to administrators only, which rejects a correct password from a standard account.
+
+tmux comes from the Brewfile. Note this Mac's local hostname — the one other Macs on the network resolve:
+
+```sh
+scutil --get LocalHostName
+```
+
+On the other Mac, add both aliases to `~/.ssh/config.local`, never to this repo:
+
+```sshconfig
+Host <alias>
+  HostName <LocalHostName>.local
+  User <username>
+
+Host <alias>t
+  HostName <LocalHostName>.local
+  User <username>
+  RequestTTY yes
+  RemoteCommand /opt/homebrew/bin/tmux new -A -s main
+```
+
+`ssh <alias>t` attaches to the session named `main`, creating it if needed; detach with Ctrl+B, then D. The full path to tmux is deliberate: a command run over SSH gets a non-login shell, which reads `.zshenv` but not `.zprofile`, so Homebrew is not on its PATH. Shells inside tmux are login shells and load everything. `ssh <alias>` stays a plain shell because `RemoteCommand` refuses an extra command on the command line.
+
 ---
 
 ## 9. Test

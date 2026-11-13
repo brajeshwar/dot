@@ -38,3 +38,16 @@ Host github-brajeshwar
 #   User git
 #   IdentityFile ~/.ssh/id_ed25519_<codename>_<YYYYMON>
 #   IdentitiesOnly yes
+
+# Another of your Macs on the same network, with Remote Login turned on there.
+# The "t" alias attaches to a persistent tmux session; the plain one runs
+# one-off commands. See "Remote shell into this Mac" in Device Setup.md.
+# Host <alias>
+#   HostName <LocalHostName>.local
+#   User <username>
+#
+# Host <alias>t
+#   HostName <LocalHostName>.local
+#   User <username>
+#   RequestTTY yes
+#   RemoteCommand /opt/homebrew/bin/tmux new -A -s main
