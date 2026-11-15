@@ -16,7 +16,7 @@
 ;; Speed budget: every external package is listed here, loads lazily (on a
 ;; key, a mode, or a file type), and never at startup. Plain Emacs Lisp, no
 ;; `use-package': it and package.el cost ~160ms at startup on their own.
-(defvar oinam/packages '(markdown-mode olivetti)
+(defvar oinam/packages '(markdown-mode)
   "External packages. Each machine installs missing ones on first launch.")
 
 ;; package.el only loads when something on the list is missing.
@@ -65,11 +65,11 @@
 (pixel-scroll-precision-mode 1)
 (column-number-mode 1)
 
-;; Theme: built-in only, no packages. Dark with a cool blue tint, the closest
-;; native match to Nord. Try others live with M-x load-theme (modus-vivendi,
-;; modus-operandi for light, misterioso, wombat, ...); to keep one, change the
-;; name here.
-(load-theme 'modus-vivendi-tinted t)
+;; Theme: built-in only, no packages. Wombat is muted, warm, and low-contrast,
+;; the closest native match to Zenburn. Try others live with M-x load-theme
+;; (modus-vivendi-tinted, misterioso, modus-operandi for light, ...); to keep
+;; one, change the name here.
+(load-theme 'wombat t)
 
 ;;; Sidebar
 
@@ -154,32 +154,14 @@
 
 ;;; Markdown
 
-;; A writing mode modeled on the Sublime setup in ~/dev/sublime-user: same
-;; font, a centered 80-character column, a ruler at 79, roomier lines, spell
-;; check, and saving when Emacs loses focus.
+;; Markdown looks and behaves like every other file: same font, layout, and
+;; theme. markdown-mode only adds syntax coloring, plus saving when Emacs
+;; loses focus, like Sublime.
 (set-face-attribute 'default nil :family "JetBrains Mono" :height 170)
-
-;; olivetti centers the text in a fixed-width column, like Sublime's
-;; draw_centered.
-(setq olivetti-body-width 80)
-
-(defun oinam/markdown-writing ()
-  "Turn a Markdown buffer into a prose view."
-  (visual-line-mode 1)
-  (olivetti-mode 1)
-  (setq-local fill-column 80
-              tab-width 4
-              line-spacing 0.25
-              display-fill-column-indicator-column 79)
-  (display-fill-column-indicator-mode 1)
-  ;; Needs a spell checker on the machine: brew install aspell.
-  (when (or (executable-find "aspell") (executable-find "hunspell"))
-    (flyspell-mode 1)))
 
 ;; markdown-mode's autoloads claim .md and .markdown; READMEs get GitHub's
 ;; dialect.
 (add-to-list 'auto-mode-alist '("README\\.md\\'" . gfm-mode))
-(add-hook 'markdown-mode-hook #'oinam/markdown-writing)
 (setq markdown-fontify-code-blocks-natively t
       markdown-asymmetric-header t)
 
@@ -191,50 +173,5 @@
                                 (derived-mode-p 'markdown-mode))))))
 
 (add-function :after after-focus-change-function #'oinam/save-markdown-on-blur)
-
-;;; Light pages
-
-;; Markdown and .txt files read on a light page, like iA Writer and the Sublime
-;; setup, while code stays dark. Themes are frame-wide, so this repaints only
-;; those buffers' faces. Colors match MarkdownEditor.sublime-color-scheme in
-;; ~/dev/sublime-user.
-(defvar oinam/page-faces
-  `((default :foreground "#1E1E1E" :background "#F6F6F6")
-    (fringe :background "#F6F6F6")
-    (region :background "#D6EAF8")
-    (fill-column-indicator :foreground "#E0E0E0" :background "#F6F6F6")
-    ;; Markdown syntax fades to grey; words stay dark.
-    (markdown-markup-face :foreground "#B4B4B4")
-    (markdown-header-delimiter-face :foreground "#B4B4B4")
-    (markdown-list-face :foreground "#B4B4B4")
-    (markdown-language-keyword-face :foreground "#B4B4B4")
-    (markdown-reference-face :foreground "#B4B4B4")
-    ;; Headings stay text-colored and only get bold.
-    ,@(mapcar (lambda (n)
-                `(,(intern (format "markdown-header-face-%d" n))
-                  :foreground "#1E1E1E" :weight bold))
-              (number-sequence 1 6))
-    (markdown-bold-face :foreground "#1E1E1E" :weight bold)
-    (markdown-italic-face :foreground "#1E1E1E" :slant italic)
-    (markdown-blockquote-face :foreground "#5A5A5A")
-    (markdown-link-face :foreground "#5B9BD5")
-    (markdown-url-face :foreground "#5B9BD5")
-    (markdown-plain-url-face :foreground "#5B9BD5")
-    (markdown-inline-code-face :foreground "#1E1E1E" :background "#EBEBEB")
-    (markdown-code-face :background "#EBEBEB")
-    (markdown-pre-face :foreground "#1E1E1E"))
-  "Faces repainted on a light page.")
-
-(defun oinam/light-page ()
-  "Repaint this buffer as a light page."
-  (dolist (face oinam/page-faces)
-    (face-remap-add-relative (car face) (cdr face))))
-
-(add-hook 'markdown-mode-hook #'oinam/light-page)
-(add-hook 'text-mode-hook
-          (lambda ()
-            (when (and (eq major-mode 'text-mode) buffer-file-name
-                       (string-suffix-p ".txt" buffer-file-name t))
-              (oinam/light-page))))
 
 ;;; init.el ends here
