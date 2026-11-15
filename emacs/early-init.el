@@ -13,7 +13,7 @@
 (push '(tool-bar-lines . 0) default-frame-alist)
 (push '(vertical-scroll-bars) default-frame-alist)
 (push '(width . 120) default-frame-alist)
-(push '(height . 48) default-frame-alist)
+(push '(height . 42) default-frame-alist)
 
 ;; Resize by pixel, not by character cell, so the frame fills tiled layouts.
 (setq frame-resize-pixelwise t)

@@ -11,10 +11,11 @@ shell-integration-features = no-title
 mouse-hide-while-typing = false
 scrollback-limit = 10000
 
-window-width = 108
-window-height = 36
+window-width = 120
+window-height = 42
 window-save-state = always
 tab-inherit-working-directory = true
+adjust-box-thickness = 1
 
 cursor-style = bar
 cursor-style-blink = true
