@@ -59,6 +59,22 @@
 ;;; Display
 
 (setq inhibit-startup-screen t)
+
+;; Remember the frame's size and position for the next launch; early-init.el
+;; reads the file. Pixels, not columns, so a frame dragged to fill the screen
+;; comes back exactly, and the zoomed state along with it.
+(defun oinam/save-frame-geometry ()
+  "Save the selected frame's geometry to `oinam/frame-file'."
+  (let ((frame (selected-frame)))
+    (with-temp-file oinam/frame-file
+      (prin1 `((left . ,(frame-parameter frame 'left))
+               (top . ,(frame-parameter frame 'top))
+               (width . (text-pixels . ,(frame-text-width frame)))
+               (height . (text-pixels . ,(frame-text-height frame)))
+               (fullscreen . ,(frame-parameter frame 'fullscreen)))
+             (current-buffer)))))
+
+(add-hook 'kill-emacs-hook #'oinam/save-frame-geometry)
 ;; A thin bar cursor, like Sublime's caret.
 (setq-default cursor-type '(bar . 2))
 (setq ring-bell-function #'ignore)
@@ -154,10 +170,9 @@
 
 ;;; Markdown
 
-;; Markdown looks and behaves like every other file: same font, layout, and
-;; theme. markdown-mode only adds syntax coloring, plus saving when Emacs
-;; loses focus, like Sublime.
-(set-face-attribute 'default nil :family "JetBrains Mono" :height 170)
+;; Markdown looks and behaves like every other file: same font (set in
+;; early-init.el), layout, and theme. markdown-mode only adds syntax coloring,
+;; plus saving when Emacs loses focus, like Sublime.
 
 ;; markdown-mode's autoloads claim .md and .markdown; READMEs get GitHub's
 ;; dialect.
