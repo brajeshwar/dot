@@ -426,6 +426,32 @@ Host <alias>t
 
 `ssh <alias>t` attaches to the session named `main`, creating it if needed; detach with Ctrl+B, then D. The full path to tmux is deliberate: a command run over SSH gets a non-login shell, which reads `.zshenv` but not `.zprofile`, so Homebrew is not on its PATH. Shells inside tmux are login shells and load everything. `ssh <alias>` stays a plain shell because `RemoteCommand` refuses an extra command on the command line.
 
+## Emacs behind corporate TLS inspection
+
+Corporate networks often re-sign every HTTPS connection under the company's own root certificate (Zscaler does this). macOS and anything built on its keychain trust that root automatically. Emacs does not: its bundled GnuTLS reads only the trust files listed in `gnutls-trustfiles`, which on a Mac comes down to `/etc/ssl/cert.pem`. The symptom on first launch is `Failed to download 'melpa' archive: Could not create connection to melpa.org:443`, with no mention of certificates, while `curl` reaches the same URL fine. Confirm it is the proxy by looking at who issued the certificate the network hands you:
+
+```sh
+echo | openssl s_client -connect melpa.org:443 -servername melpa.org 2>/dev/null | openssl x509 -noout -issuer
+```
+
+If the issuer is the company rather than a public CA, export the company root from the System keychain. There may be more than one certificate under the same name; keep them all:
+
+```sh
+security find-certificate -a -c "<Root CA name>" -p /Library/Keychains/System.keychain > ~/.<company>-root-ca.pem
+curl --cacert ~/.<company>-root-ca.pem -o /dev/null -w '%{http_code}\n' https://melpa.org/packages/archive-contents   # 200
+```
+
+Then point GnuTLS at it from `~/.config/emacs/custom.el`. `init.el` loads that file before it installs anything, and it is neither symlinked nor committed, so the fix stays on the one machine that needs it:
+
+```elisp
+(with-eval-after-load 'gnutls
+  (add-to-list 'gnutls-trustfiles (expand-file-name "~/.<company>-root-ca.pem")))
+```
+
+Relaunch Emacs and the missing packages install. The exported root never goes into this repo, and it is not copied between machines either: each managed Mac gets its own from MDM.
+
+One more thing to check if Emacs ignores `~/.config/emacs` altogether: an empty `~/.emacs.d`. Emacs uses that folder whenever it exists, even empty, and a stray launch before bootstrap can create it. Remove it with `rmdir ~/.emacs.d` and the XDG config takes over.
+
 ---
 
 ## 9. Test
