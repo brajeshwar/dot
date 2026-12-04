@@ -189,4 +189,11 @@
 
 (add-function :after after-focus-change-function #'oinam/save-markdown-on-blur)
 
+;;; Astro
+
+;; Astro pages (.astro, as in oinam.com) open as HTML, for reading. Built-in
+;; mhtml-mode, no package: it also colors the <style> and <script> inside.
+;; The code fence at the top (between the --- lines) reads as plain text.
+(add-to-list 'auto-mode-alist '("\\.astro\\'" . mhtml-mode))
+
 ;;; init.el ends here
