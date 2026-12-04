@@ -4,6 +4,12 @@
 # ---------------------------------
 PROMPT='%F{red}%~ %F{yellow}› %f'
 
+# Over SSH, lead with the machine's short name in cyan, so a remote shell
+# never passes for the local one (e.g. "oinam-macmini-2026 ~ ›").
+if [[ -n $SSH_CONNECTION ]]; then
+  PROMPT='%F{cyan}%m%f '$PROMPT
+fi
+
 # ---------------------------------
 # GPG (interactive only)
 # ---------------------------------
@@ -46,7 +52,13 @@ autoload -Uz compinit && compinit
 # (Ghostty's shell-integration title feature is disabled in ghostty/config)
 # ---------------------------------
 autoload -Uz add-zsh-hook
-_set_window_title() { print -Pn "\e]2;%~\a" }
+_set_window_title() {
+  if [[ -n $SSH_CONNECTION ]]; then
+    print -Pn "\e]2;%m: %~\a"   # remote: "oinam-macmini-2026: ~/dot"
+  else
+    print -Pn "\e]2;%~\a"
+  fi
+}
 add-zsh-hook precmd _set_window_title
 add-zsh-hook chpwd _set_window_title
 
