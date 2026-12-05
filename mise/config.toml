@@ -13,3 +13,6 @@
 # Don't auto-warn about missing idiomatic version files (.nvmrc, .ruby-version, etc.)
 # unless you want mise to pick those up too.
 idiomatic_version_file_enable_tools = []
+
+[tools]
+"npm:cf" = "1.0.0-rc.1"
