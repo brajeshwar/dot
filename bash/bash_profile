@@ -15,3 +15,6 @@ export GPG_TTY=$(tty)
 if [ -f "$HOME/.bashrc" ]; then . "$HOME/.bashrc"; fi
 
 . "$HOME/.cargo/env"
+
+# ~/.local/bin (Antigravity CLI, other user tools)
+export PATH="$HOME/.local/bin:$PATH"
