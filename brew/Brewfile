@@ -1,95 +1,69 @@
-tap "anomalyco/tap"
-tap "databricks/tap", trusted: true
-tap "steipete/tap"
-# Official Amazon AWS command-line interface
-brew "awscli"
-# Cloudflare Tunnel client (formerly Argo Tunnel)
-brew "cloudflared"
-# Container runtimes on MacOS (and Linux) with minimal setup
-brew "colima"
-# GNU File, Shell, and Text utilities
-brew "coreutils"
-# Modern diagram scripting language that turns text to diagrams
-brew "d2"
-# Pack, ship and run any application as a lightweight container
-brew "docker"
-# Play, record, convert, and stream select audio and video codecs
-brew "ffmpeg"
-# Collection of GNU find, xargs, and locate
-brew "findutils"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
-# Interact with Google Gemini AI models from the command-line
-brew "gemini-cli"
-# GitHub command-line tool
-brew "gh"
-# Interpreter for PostScript and PDF
-brew "ghostscript"
-# Distributed revision control system
+# The personal MacBook Pro's packages: only what is installed on purpose.
+# Their dependencies come along by themselves, so they are not listed.
+# The work Mac has its own list: brew/Brewfile.work
+#
+# Install what's missing:  brew bundle --file=~/dot/brew/Brewfile
+# See what's extra:        brew bundle cleanup --file=~/dot/brew/Brewfile
+#
+# Node, Python, and Java come from mise and nvm, and Rust from rustup, not from here.
+
+tap "pimalaya/tap", trusted: true
+
+# === Git and GitHub ===
 brew "git"
-# Git extension for versioning large files
-brew "git-lfs"
-# GNU Privacy Guard (OpenPGP)
+brew "git-lfs"                  # large files in Git
+brew "git-filter-repo"          # rewrite a repository's history
+brew "git-remote-gcrypt"        # encrypted Git remotes
+brew "gh"                       # GitHub
+brew "jj"                       # Git-compatible version control
+
+# === Terminal ===
+brew "btop"                     # system monitor
+brew "coreutils"                # GNU versions of the basic tools
+brew "neovim"
+brew "ripgrep"                  # fast search (rg)
+brew "tree"                     # folders as a tree
+
+# === Secrets ===
 brew "gnupg"
-# GNU grep, egrep and fgrep
-brew "grep"
-# Tools and libraries to manipulate images in select formats
-brew "imagemagick"
-# Feature-rich interactive Jira CLI
-brew "jira-cli"
-# Git-compatible distributed version control system
-brew "jj"
-# Mac App Store command-line interface
-brew "mas"
-# Deep clean and optimize your Mac
-brew "mole"
-# Collection of tools that nobody wrote when UNIX was young
-brew "moreutils"
-# Development kit for the Java programming language
-brew "openjdk@17"
-# Swiss-army knife of markup format conversion
-brew "pandoc"
-# Execute binaries from Python packages in isolated environments
-brew "pipx"
-# PDF rendering library (based on the xpdf-3.0 code base)
-brew "poppler"
-# Object-relational database system
-brew "postgresql@16", restart_service: :changed, link: true
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.11"
-# Ruby version manager
-brew "rbenv"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
-# Rust toolchain installer
-brew "rustup"
-# Add a public key to a remote machine's authorized_keys file
+brew "pass"                     # the agents' password store
+brew "pinentry-mac"             # asks for the GPG passphrase
+cask "1password-cli"
+
+# === Mail and calendar, from Terminal ===
+brew "himalaya"                 # mail
+brew "pimalaya/tap/calendula"   # calendar
+brew "pimalaya/tap/ortie"       # sign-in tokens for both
+
+# === Development ===
+brew "awscli"
+brew "cloudflared"              # Cloudflare Tunnel
+brew "mcp-publisher"            # publishes to the MCP registry
+brew "openssl@3"
+brew "pipx"                     # Python command-line tools
+brew "pnpm"
+brew "postgresql@17", link: true
+brew "rbenv"                    # Ruby versions
+brew "uv"                       # Python packages
+cask "android-commandlinetools"
+cask "android-studio"
+cask "codex"
+
+# === Documents and media ===
+brew "exiftool"                 # photo and file metadata
+brew "ffmpeg"                   # audio and video
+brew "ghostscript"              # PostScript and PDF
+brew "pandoc"                   # converts documents
+brew "poppler"                  # PDF tools, such as pdftotext
+brew "typst"                    # typesetting
+brew "yt-dlp"                   # downloads video and audio
+
+# === Machines and storage ===
+brew "mole"                     # cleans up the Mac (mo)
+brew "rclone"                   # cloud storage
+brew "smartmontools"            # drive health
 brew "ssh-copy-id"
-# Easiest, most secure way to use WireGuard and 2FA
-brew "tailscale"
-# Terminal multiplexer
-brew "tmux"
-# Display directories as trees (with optional color/HTML output)
-brew "tree"
-# Vi 'workalike' with many additional features
-brew "vim"
-# Internet file retriever
-brew "wget"
-# Programming language designed for robustness, optimality, and clarity
-brew "zig@0.15", link: true
-# Command-line interface for the Databricks platform
-brew "databricks/tap/databricks"
-# Microsoft Azure CLI 2.0
-cask "azure-cli"
-cask "codexbar"
-# GNU Emacs text editor
+
+# === Apps ===
 cask "emacs-app"
-# Utility to hide menu bar items
-cask "hiddenbar"
-mas "AdGuard Mini", id: 1440147259
-mas "iA Writer", id: 775737590
-mas "The Clock", id: 488764545
-npm "browser-sync"
-npm "netlify-cli"
-npm "ovellum"
-npm "pnpm"
+cask "thaw@beta"                # menu bar manager

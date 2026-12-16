@@ -404,7 +404,7 @@ To work on this Mac from another of your Macs on the same network, turn on Remot
 
 On this Mac, open System Settings, then General, then Sharing, and turn on Remote Login. Under its info button, set "Allow access for" to your own account and leave "Allow full disk access for remote users" off. On a managed Mac where your account is not an admin, both Remote Login and Screen Sharing need temporary admin rights to change, and Screen Sharing's access list defaults to administrators only, which rejects a correct password from a standard account.
 
-tmux comes from the Brewfile. Note this Mac's local hostname — the one other Macs on the network resolve:
+tmux comes from `brew/Brewfile.work`. Note this Mac's local hostname — the one other Macs on the network resolve:
 
 ```sh
 scutil --get LocalHostName

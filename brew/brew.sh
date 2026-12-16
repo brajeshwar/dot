@@ -16,10 +16,6 @@ BREW_PREFIX=$(brew --prefix)
 # coreutils provides sha256sum via gnubin — no manual symlink needed.
 brew install coreutils
 
-# Install some other useful utilities like `sponge`.
-brew install moreutils
-# Install GNU `find`, `locate`, `updatedb`, and `xargs`, `g`-prefixed.
-brew install findutils
 # Install GNU `sed`, overwriting the built-in `sed`.
 # brew install gnu-sed --with-default-names
 # Install a modern version of Bash.
@@ -40,7 +36,6 @@ brew install gnupg
 
 # Install more recent versions of some macOS tools.
 brew install vim
-brew install grep
 
 # Install other useful binaries.
 brew install git
@@ -49,7 +44,6 @@ brew install gs
 brew install imagemagick
 brew install ssh-copy-id
 brew install tree
-brew install eloston-chromium
 
 # Remove outdated versions from the cellar.
 brew cleanup
