@@ -14,7 +14,7 @@ export GPG_TTY=$(tty)
 # login shells still get completion and the rest of the interactive setup.
 if [ -f "$HOME/.bashrc" ]; then . "$HOME/.bashrc"; fi
 
-. "$HOME/.cargo/env"
+if [ -f "$HOME/.cargo/env" ]; then . "$HOME/.cargo/env"; fi
 
 # ~/.local/bin (Antigravity CLI, other user tools)
 export PATH="$HOME/.local/bin:$PATH"

@@ -10,7 +10,7 @@ elif [ -r /usr/local/etc/profile.d/bash_completion.sh ]; then
   . /usr/local/etc/profile.d/bash_completion.sh
 fi
 
-. "$HOME/.cargo/env"
+if [ -f "$HOME/.cargo/env" ]; then . "$HOME/.cargo/env"; fi
 
 # ~/.local/bin (Antigravity CLI, other user tools)
 export PATH="$HOME/.local/bin:$PATH"
